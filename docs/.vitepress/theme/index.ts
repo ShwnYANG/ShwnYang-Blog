@@ -21,9 +21,11 @@ import WebInfo from './components/WebInfo.vue'
 import BackToTop from './components/BackToTop.vue'
 import MiniPet from './components/MiniPet.vue'
 import SiteMotion from './components/SiteMotion.vue'
+import CursorFollower from './components/CursorFollower.vue'
 import ArticleSidebarToggle from './components/ArticleSidebarToggle.vue'
 import MermaidDiagram from './components/MermaidDiagram.vue'
 
+import 'mouse-follower/dist/mouse-follower.min.css'
 import './styles/custom.css'
 
 let sitePv = ''
@@ -96,7 +98,7 @@ export default {
   Layout: () => {
     return h(DefaultTheme.Layout, null, {
       'layout-top': () => h(ReadingProgress),
-      'layout-bottom': () => [h(BackToTop), h(MiniPet), h(SiteMotion), h(ArticleSidebarToggle)],
+      'layout-bottom': () => [h(BackToTop), h(MiniPet), h(SiteMotion), h(CursorFollower), h(ArticleSidebarToggle)],
       'doc-before': () => h(PageInfo),
       'doc-after': () => h(CommentSection)
     })
