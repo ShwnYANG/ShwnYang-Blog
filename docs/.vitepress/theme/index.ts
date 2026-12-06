@@ -1,7 +1,6 @@
 import { h, nextTick, onMounted } from 'vue'
 import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
-import mediumZoom from 'medium-zoom'
 import { inject, pageview } from '@vercel/analytics'
 
 import HomeBento from './components/HomeBento.vue'
@@ -22,6 +21,7 @@ import BackToTop from './components/BackToTop.vue'
 import MiniPet from './components/MiniPet.vue'
 import SiteMotion from './components/SiteMotion.vue'
 import CursorFollower from './components/CursorFollower.vue'
+import ImageLightbox from './components/ImageLightbox.vue'
 import ArticleSidebarToggle from './components/ArticleSidebarToggle.vue'
 import MermaidDiagram from './components/MermaidDiagram.vue'
 
@@ -98,7 +98,7 @@ export default {
   Layout: () => {
     return h(DefaultTheme.Layout, null, {
       'layout-top': () => h(ReadingProgress),
-      'layout-bottom': () => [h(BackToTop), h(MiniPet), h(SiteMotion), h(CursorFollower), h(ArticleSidebarToggle)],
+      'layout-bottom': () => [h(BackToTop), h(MiniPet), h(SiteMotion), h(CursorFollower), h(ImageLightbox), h(ArticleSidebarToggle)],
       'doc-before': () => h(PageInfo),
       'doc-after': () => h(CommentSection)
     })
@@ -129,13 +129,7 @@ export default {
     }
   },
   setup() {
-    const initZoom = () => {
-      mediumZoom('.vp-doc img:not(.no-zoom)', {
-        background: 'rgba(0, 0, 0, 0.75)'
-      })
-    }
     onMounted(() => {
-      initZoom()
       if (!analyticsInitialized) {
         inject({ disableAutoTrack: true })
         analyticsInitialized = true

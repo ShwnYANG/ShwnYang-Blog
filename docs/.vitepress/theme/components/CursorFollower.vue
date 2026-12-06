@@ -74,7 +74,7 @@ async function syncCursor() {
     skewingDeltaMax: 0.12,
     stateDetection: {
       '-pointer':
-        'a, button, [role="button"], .post-card, .VPSwitchAppearance, .outline-link, .vp-doc img:not(.no-zoom)',
+        'a, button, [role="button"], .post-card, .VPSwitchAppearance, .outline-link, .vp-doc img:not(.no-zoom), .mermaid-svg',
       '-hidden': 'iframe, input, textarea, [contenteditable="true"]'
     }
   })

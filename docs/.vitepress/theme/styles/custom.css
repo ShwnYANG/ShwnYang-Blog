@@ -383,15 +383,13 @@ body {
   padding: 8px 0 12px;
 }
 
-/* Image zoom styling */
-.medium-zoom-overlay {
-  z-index: 100;
-  backdrop-filter: blur(8px);
+/* Article image zoom cue */
+.vp-doc img:not(.no-zoom) {
+  cursor: zoom-in;
 }
-.medium-zoom-image--opened {
-  z-index: 101;
-  border-radius: 8px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+
+.vp-doc a img {
+  cursor: pointer;
 }
 
 /* Top reading progress bar */
